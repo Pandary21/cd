@@ -3,10 +3,11 @@
   color-scheme: light;
   --color-ink: #292720;
   --color-muted: #777267;
-  --color-gold: #b28a47;
-  --color-gold-light: #d7bc82;
-  --color-paper: #f7f5ef;
-  --color-line: #e7e1d3;
+  --color-gold: #008b74;
+  --color-gold-light: #91c9b8;
+  --color-orange: #f27c38;
+  --color-paper: #f7f6ef;
+  --color-line: #dce8df;
   --font-display: "Noto Serif SC", "Songti SC", "STSong", serif;
   --font-body: "PingFang SC", "Microsoft YaHei", sans-serif;
 }
@@ -44,6 +45,7 @@ button {
 
 /* 页头：品牌标识与主导航 */
 .site-header {
+  /* Flex：主轴两端分布，侧轴居中对齐品牌与导航 */
   position: relative;
   z-index: 5;
   display: flex;
@@ -52,9 +54,10 @@ button {
   min-height: 88px;
   padding: 0 6.2%;
   background: #fbfaf6;
-  border-bottom: 1px solid rgba(178, 138, 71, 0.18);
+  border-bottom: 1px solid rgba(0, 139, 116, 0.18);
 }
 
+/* Flex：品牌图章与名称沿主轴排列，侧轴居中 */
 .brand {
   display: inline-flex;
   align-items: center;
@@ -62,15 +65,17 @@ button {
   flex: 0 0 auto;
 }
 
+/* Flex：图章文字在主轴与侧轴都居中 */
 .brand-seal {
-  display: grid;
+  display: flex;
   width: 40px;
   height: 40px;
-  place-items: center;
+  align-items: center;
+  justify-content: center;
   color: #fbfaf6;
   background: var(--color-gold);
   border: 1px solid var(--color-gold);
-  outline: 1px solid rgba(178, 138, 71, 0.48);
+  outline: 1px solid rgba(0, 139, 116, 0.35);
   outline-offset: 3px;
   font-family: var(--font-display);
   font-size: 21px;
@@ -89,6 +94,7 @@ button {
   color: var(--color-gold);
 }
 
+/* Flex：导航项目横向排列并在侧轴居中 */
 .main-nav {
   display: flex;
   align-items: center;
@@ -97,6 +103,7 @@ button {
   padding-inline: 52px;
 }
 
+/* Flex：链接内容侧轴居中，维持统一导航点击高度 */
 .nav-link {
   position: relative;
   display: inline-flex;
@@ -130,6 +137,7 @@ button {
   transform: scaleX(1);
 }
 
+/* Flex：按钮文字和箭头沿主轴排列 */
 .header-cta {
   display: inline-flex;
   align-items: center;
@@ -169,6 +177,9 @@ button {
 }
 
 .hero-slide {
+  /* Flex：侧轴居中，让首屏文案始终位于大图中央 */
+  display: flex;
+  align-items: center;
   visibility: hidden;
   opacity: 0;
   transition: opacity 850ms ease, visibility 850ms ease;
@@ -188,6 +199,8 @@ button {
 }
 
 .hero-image {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -195,14 +208,13 @@ button {
 }
 
 .hero-copy {
-  position: absolute;
+  position: relative;
   z-index: 1;
-  top: 50%;
-  left: max(9%, calc((100% - 1200px) / 2));
   width: min(580px, 72%);
-  transform: translateY(-53%);
+  margin-left: max(9%, calc((100% - 1200px) / 2));
 }
 
+/* Inline Flex：眉题文字与装饰线沿主轴排列 */
 .eyebrow,
 .section-kicker {
   display: inline-flex;
@@ -237,6 +249,7 @@ button {
   line-height: 1.9;
 }
 
+/* Inline Flex：行动文字与箭头横向排列 */
 .hero-link {
   display: inline-flex;
   align-items: center;
@@ -259,17 +272,19 @@ button {
   letter-spacing: 1px;
 }
 
+/* Flex：轮播控制与向下提示两端对齐，侧轴居中 */
 .hero-bottom {
   position: absolute;
   z-index: 2;
   right: 8%;
   bottom: 38px;
-  left: 8%;
+
   display: flex;
   align-items: center;
   justify-content: space-between;
 }
 
+/* Flex：轮播按钮、圆点横向排列并居中 */
 .slide-controls,
 .slide-dots {
   display: flex;
@@ -284,11 +299,13 @@ button {
   gap: 9px;
 }
 
+/* Flex：按钮内容居中；flex: 0 0 auto 禁止按钮被压缩 */
 .slide-arrow,
 .slide-dot {
-  display: grid;
+  display: flex;
   flex: 0 0 auto;
-  place-items: center;
+  align-items: center;
+  justify-content: center;
   padding: 0;
   color: #fff;
   background: transparent;
@@ -330,6 +347,7 @@ button {
   transform: scale(1.6);
 }
 
+/* Inline Flex：提示文字与装饰线横向排列 */
 .scroll-cue {
   display: inline-flex;
   align-items: center;
@@ -351,6 +369,7 @@ button {
   padding-bottom: 108px;
 }
 
+/* Flex：标题与说明分居两端，侧轴贴齐底部 */
 .section-heading {
   display: flex;
   align-items: end;
@@ -415,11 +434,12 @@ button {
   overflow: hidden;
   padding: 92px 0 98px;
   background-color: #efede5;
-  background-image: radial-gradient(rgba(178, 138, 71, 0.1) 0.65px, transparent 0.65px);
+  background-image: radial-gradient(rgba(0, 139, 116, 0.1) 0.65px, transparent 0.65px);
   background-size: 8px 8px;
   text-align: center;
 }
 
+/* Flex：介绍内容纵向排列并在侧轴居中 */
 .intro-inner {
   position: relative;
   display: flex;
@@ -431,7 +451,7 @@ button {
   position: absolute;
   top: -19px;
   right: 4%;
-  color: rgba(178, 138, 71, 0.1);
+  color: rgba(0, 139, 116, 0.1);
   font-family: var(--font-display);
   font-size: 150px;
   line-height: 1;
@@ -459,12 +479,13 @@ button {
   text-align: center;
 }
 
+/* Inline Flex：链接文本和箭头横向排列 */
 .text-link {
   display: inline-flex;
   align-items: center;
   gap: 15px;
   margin-top: 28px;
-  color: #8d6a32;
+  color: var(--color-gold);
   font-size: 13px;
 }
 
@@ -486,77 +507,132 @@ button {
 }
 
 .feature-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  /* Flex：主轴横向排列并自动换行，卡片以 240px 为基础宽度伸缩 */
+  display: flex;
+  flex-flow: row wrap;
+  gap: 22px;
   border-top: 1px solid var(--color-line);
-  border-bottom: 1px solid var(--color-line);
+  padding-top: 26px;
 }
 
+/* Flex：卡片内容纵向排列，flex: 1 1 240px 在换行布局中自适应 */
 .feature-card {
   position: relative;
   display: flex;
-  min-height: 190px;
+  flex: 1 1 240px;
   flex-direction: column;
-  align-items: flex-start;
-  padding: 27px 30px 25px 0;
-  transition: background 180ms ease, padding 180ms ease;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid var(--color-line);
+  border-radius: 6px;
+  transition: transform 180ms ease, box-shadow 180ms ease;
 }
 
-.feature-card + .feature-card {
-  padding-left: 30px;
-  border-left: 1px solid var(--color-line);
+.feature-card img,
+.food-card img {
+  display: block;
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
 }
 
 .feature-card:hover {
-  background: rgba(178, 138, 71, 0.055);
+  transform: translateY(-5px);
+  box-shadow: 0 12px 28px rgba(27, 73, 58, 0.13);
+}
+
+/* Flex：卡片文案纵向排列并从侧轴起点对齐 */
+.feature-copy,
+.food-copy {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 21px 22px 24px;
 }
 
 .feature-number {
-  color: var(--color-gold);
+  color: var(--color-orange);
   font-size: 11px;
   letter-spacing: 1px;
 }
 
 .feature-title {
-  margin-top: 15px;
+  margin: 12px 0 0;
   font-family: var(--font-display);
-  font-size: 20px;
+  font-size: 19px;
+  font-weight: 500;
 }
 
 .feature-description {
-  max-width: 290px;
-  margin-top: 10px;
+  margin: 9px 0 0;
   color: var(--color-muted);
   font-size: 12px;
   line-height: 1.8;
 }
 
-.feature-arrow {
-  position: absolute;
-  top: 27px;
-  right: 22px;
-  color: var(--color-gold);
-  font-size: 18px;
-  transition: transform 180ms ease;
+.food-section {
+  padding: 82px 0 96px;
+  background: #edf4ef;
 }
 
-.feature-card:hover .feature-arrow {
-  transform: translate(3px, -3px);
+.food-list {
+  /* Flex：横向排列并自动换行，窄屏下卡片占满整行 */
+  display: flex;
+  flex-flow: row wrap;
+  gap: 22px;
+}
+
+/* Flex：图片和文案横向排列，基础宽度为 260px */
+.food-card {
+  display: flex;
+  flex: 1 1 260px;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid var(--color-line);
+  border-radius: 6px;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.food-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 28px rgba(27, 73, 58, 0.13);
+}
+
+.food-card img {
+  width: 43%;
+  height: auto;
+  min-height: 210px;
+  flex: 0 0 43%;
+}
+
+.food-copy {
+  justify-content: center;
+  padding: 18px;
 }
 
 /* 页尾：简洁品牌落款 */
 .site-footer {
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
+  /* Flex：三栏均分可用空间，页脚版权信息另起一行 */
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 18px;
+  gap: 24px;
   padding: 30px 6.2% 20px;
   color: rgba(255, 255, 255, 0.73);
   background: #302e27;
 }
 
+/* Flex：页脚栏目各占一份空间，内部内容纵向排列 */
+.footer-column {
+  display: flex;
+  flex: 1 1 220px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
 .footer-brand {
-  justify-self: start;
   color: #fff;
 }
 
@@ -566,7 +642,7 @@ button {
   color: #302e27;
   background: var(--color-gold-light);
   border-color: var(--color-gold-light);
-  outline-color: rgba(215, 188, 130, 0.45);
+  outline-color: rgba(145, 201, 184, 0.45);
   font-size: 18px;
 }
 
@@ -574,22 +650,27 @@ button {
   font-size: 18px;
 }
 
-.site-footer > p {
+.footer-column h2,
+.footer-column p {
   margin: 0;
-  color: rgba(255, 255, 255, 0.62);
-  font-family: var(--font-display);
+  color: rgba(255, 255, 255, 0.68);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.footer-column h2 {
+  color: var(--color-gold-light);
   font-size: 13px;
-  text-align: center;
+  font-weight: 500;
 }
 
 .back-to-top {
-  justify-self: end;
   color: var(--color-gold-light);
   font-size: 12px;
 }
 
 .footer-copy {
-  grid-column: 1 / -1;
+  flex: 1 0 100%;
   padding-top: 16px;
   color: rgba(255, 255, 255, 0.42);
   border-top: 1px solid rgba(255, 255, 255, 0.13);
@@ -627,7 +708,7 @@ button {
   }
 
   .hero-copy {
-    left: 8%;
+    margin-left: 8%;
   }
 
   .hero-copy h1,
@@ -642,6 +723,7 @@ button {
   }
 
   .site-header {
+    /* Flex：窄屏导航换行，并将品牌与菜单居中 */
     min-height: 108px;
     flex-wrap: wrap;
     justify-content: center;
@@ -664,6 +746,7 @@ button {
   }
 
   .main-nav {
+    /* Flex：菜单占满一行，子项平均分配空间 */
     width: 100%;
     justify-content: center;
     gap: 0;
@@ -672,6 +755,7 @@ button {
   }
 
   .nav-link {
+    /* Flex 简写：每个导航项等比例分配一行宽度 */
     justify-content: center;
     min-height: 44px;
     flex: 1 1 20%;
@@ -694,9 +778,8 @@ button {
   }
 
   .hero-copy {
-    top: 43%;
-    left: 8%;
     width: 84%;
+    margin-left: 8%;
   }
 
   .eyebrow {
@@ -812,33 +895,41 @@ button {
   }
 
   .feature-grid {
-    grid-template-columns: 1fr;
+    gap: 16px;
   }
 
-  .feature-card,
-  .feature-card + .feature-card {
-    min-height: 155px;
-    padding: 22px 40px 20px 0;
-    border-left: 0;
+  .feature-card {
+    flex-basis: 100%;
   }
 
-  .feature-card + .feature-card {
-    border-top: 1px solid var(--color-line);
+  .food-section {
+    padding: 66px 0 72px;
   }
 
-  .feature-arrow {
-    top: 23px;
-    right: 8px;
+  .food-list {
+    gap: 16px;
+  }
+
+  .food-card {
+    flex-basis: 100%;
+  }
+
+  .feature-card img {
+    height: 190px;
+  }
+
+  .food-card img {
+    min-height: 190px;
   }
 
   .site-footer {
-    grid-template-columns: 1fr auto;
-    gap: 16px;
+    align-items: flex-start;
+    gap: 24px 18px;
     padding: 25px 20px 17px;
   }
 
-  .site-footer > p {
-    display: none;
+  .footer-column {
+    flex-basis: calc(50% - 12px);
   }
 
   .footer-brand .brand-name {
